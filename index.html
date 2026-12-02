@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="uz" class="dark">
 <head>
-    <meta name="description" content="EduCore CRM — o'quvchilar, guruhlar, davomat, to'lovlar, imtihonlar va dars jadvalini boshqarish tizimi.">
-    <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduCore CRM — O'quv markaz boshqaruv tizimi</title>
+    <title>EduCore CRM</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -15,36 +13,27 @@
             theme: {
                 extend: {
                     colors: {
-                        sidebarBg: '#0f1328',
-                        mainBg: '#090c1b',
+                        sidebarBg: '#0d1025',
+                        mainBg: '#050714',
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
         /* Kunduzgi rejim (Light mode) */
-        html:not(.dark) body {
-            background-color: #f1f5f9;
-            color: #0f172a;
-        }
+        html:not(.dark) body { background-color: #eef2ff; color: #1e293b; }
         html:not(.dark) .glass-panel {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(79, 70, 229, 0.14);
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
         }
-        html:not(.dark) .sidebar-bg {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
-        }
+        html:not(.dark) .sidebar-bg { background-color: #ffffff; border-right: 1px solid #e2e8f0; }
         html:not(.dark) .custom-input {
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
             color: #0f172a;
             border: 1px solid #cbd5e1;
         }
@@ -53,43 +42,29 @@
             border: 1px solid #e2e8f0;
         }
 
-        /* Tungi rejim (Dark mode — chuqur indigo/ko'k uslub) */
-        html.dark body {
-            background-color: #090c1b;
-            color: #f8fafc;
-        }
+        /* Tungi rejim (Dark mode) */
+        html.dark body { background-color: #050714; color: #f3f4f6; }
         html.dark .glass-panel {
-            background: linear-gradient(145deg, rgba(19, 25, 54, 0.88) 0%, rgba(13, 17, 38, 0.94) 100%);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 18px 36px rgba(2, 5, 20, 0.55);
+            background: rgba(13, 16, 37, 0.45);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
         }
-        html.dark .sidebar-bg {
-            background: linear-gradient(180deg, #0f1328 0%, #0b0e1f 100%);
-            border-right: 1px solid rgba(255, 255, 255, 0.07);
-        }
+        html.dark .sidebar-bg { background-color: #0d1025; border-right: 1px solid rgba(255, 255, 255, 0.08); }
         html.dark .custom-input {
-            background-color: rgba(9, 12, 27, 0.85);
+            background-color: rgba(5, 7, 20, 0.8);
             color: #f8fafc;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-        }
-        html.dark .custom-input:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         html.dark .report-card {
-            background: rgba(24, 31, 66, 0.55);
-            border: 1px solid rgba(99, 102, 241, 0.25);
+            background: rgba(30, 27, 75, 0.4);
+            border: 1px solid rgba(99, 102, 241, 0.3);
         }
-
+        
         .active-tab {
-            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #7c3aed 100%);
-            color: #ffffff !important;
-            box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.55);
-        }
-
-        .hero-banner-gradient {
-            background: linear-gradient(115deg, #1d4ed8 0%, #3730a3 48%, #5b21b6 100%);
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
         }
 
         .cert-bg {
@@ -125,68 +100,37 @@
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
-
-        /* Mobil va planshet moslashuvi */
-        #mobile-sidebar-backdrop {
-            display: none;
-        }
-        #mobile-sidebar-backdrop.open {
-            display: block;
-        }
-
-        @media (max-width: 1023px) {
-            aside#main-sidebar {
-                position: fixed !important;
-                top: 0;
-                left: 0;
-                bottom: 0;
-                width: 18rem !important;
-                max-width: 82vw;
-                height: 100dvh !important;
-                z-index: 50;
-                transform: translateX(-100%);
-                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        ::-webkit-scrollbar-thumb { background: rgba(150,150,150,0.3); border-radius: 3px; }
+/* Telefon va kichik ekranlar uchun moslashuv */
+        @media (max-width: 768px) {
+            #app-wrapper {
+                flex-direction: column !important;
             }
-            aside#main-sidebar.mobile-open {
-                transform: translateX(0);
+            aside {
+                width: 100% !important;
+                height: auto !important;
+                position: relative !important;
             }
             main {
                 padding: 1rem !important;
-                width: 100%;
-                min-width: 0;
+            }
+            .glass-panel {
+                padding: 1rem !important;
             }
             header {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
+                padding: 0 1rem !important;
             }
         }
-    </style>
-    <script>
-        function toggleMobileSidebar() {
-            const sidebar = document.getElementById('main-sidebar');
-            const backdrop = document.getElementById('mobile-sidebar-backdrop');
-            if (!sidebar || !backdrop) return;
-            sidebar.classList.toggle('mobile-open');
-            backdrop.classList.toggle('open');
-        }
 
-        function closeMobileSidebar() {
-            const sidebar = document.getElementById('main-sidebar');
-            const backdrop = document.getElementById('mobile-sidebar-backdrop');
-            if (!sidebar || !backdrop) return;
-            sidebar.classList.remove('mobile-open');
-            backdrop.classList.remove('open');
-        }
-    </script>
+    </style>
 </head>
 <body class="antialiased min-h-screen flex selection:bg-indigo-500 selection:text-white transition-colors duration-300">
 
     <!-- LOGIN SCREEN CONTAINER -->
     <div id="login-view" class="fixed inset-0 flex flex-col items-center justify-center p-4 z-50 transition-colors duration-300">
-        <div class="absolute top-4 right-4 sm:top-6 sm:right-6">
+        <div class="absolute top-6 right-6">
             <div class="relative">
-                <button onclick="toggleLoginDropdown()" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl glass-panel text-sm font-semibold transition">
+                <button onclick="toggleLoginDropdown()" class="flex items-center gap-3 px-3.5 py-2 rounded-2xl glass-panel text-sm font-semibold transition">
                     <div class="w-7 h-7 rounded-xl active-tab flex items-center justify-center text-xs text-white font-bold">A</div>
                     <span>Admin</span>
                     <span class="text-xs opacity-60">▼</span>
@@ -199,19 +143,19 @@
             </div>
         </div>
 
-        <div class="glass-panel rounded-3xl p-6 sm:p-8 w-full max-w-md flex flex-col items-center relative">
+        <div class="glass-panel rounded-3xl p-8 w-full max-w-md flex flex-col items-center relative">
             <div class="w-14 h-14 rounded-2xl active-tab flex items-center justify-center text-2xl mb-4 shadow-lg">📚</div>
-            <h1 class="text-2xl font-extrabold mb-1 tracking-tight">EduCore</h1>
-            <p class="text-xs opacity-65 mb-6">Kimyo va Biologiya kursi</p>
+            <h1 class="text-2xl font-extrabold mb-1">EduCore</h1>
+            <p class="text-xs opacity-60 mb-6">Kimyo va Biologiya kursi</p>
 
             <div class="w-full space-y-4 text-sm">
                 <div>
-                    <label class="block text-xs opacity-75 mb-1.5 font-medium">Login</label>
-                    <input type="text" id="login-username" value="admin" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none font-medium transition">
+                    <label class="block text-xs opacity-70 mb-1.5 font-medium">Login</label>
+                    <input type="text" id="login-username" value="admin" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:border-indigo-500 font-medium transition">
                 </div>
                 <div>
-                    <label class="block text-xs opacity-75 mb-1.5 font-medium">Parol</label>
-                    <input type="password" id="login-password" placeholder="Parolni kiriting" onkeypress="if(event.key==='Enter') handleLogin()" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none font-medium transition">
+                    <label class="block text-xs opacity-70 mb-1.5 font-medium">Parol</label>
+                    <input type="password" id="login-password" placeholder="Parolni kiriting" onkeypress="if(event.key==='Enter') handleLogin()" class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:border-indigo-500 font-medium transition">
                 </div>
                 <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl active-tab text-white font-bold shadow-lg transition transform active:scale-95 mt-2">
                     Kirish →
@@ -220,81 +164,78 @@
         </div>
     </div>
 
-    <!-- MOBILE BACKDROP -->
-    <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"></div>
-
     <!-- MAIN APP WRAPPER -->
-    <div id="app-wrapper" class="flex w-full min-h-screen min-w-0 hidden">
-
+    <div id="app-wrapper" class="flex w-full min-h-screen hidden">
+        
         <!-- SIDEBAR -->
-        <aside id="main-sidebar" class="w-72 shrink-0 sidebar-bg flex flex-col h-screen lg:sticky top-0 overflow-y-auto p-4 z-30 transition-colors duration-300">
-            <div class="flex items-center justify-between px-2 py-3 mb-4 border-b border-slate-500/15">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 shrink-0 rounded-2xl active-tab flex items-center justify-center font-extrabold text-lg text-white">E</div>
-                    <div class="min-w-0">
-                        <h1 class="font-extrabold text-sm tracking-tight truncate">EduCore</h1>
-                        <p class="text-[11px] opacity-70 truncate">Kimyo va Biologiya kursi</p>
+        <aside class="w-72 sidebar-bg flex flex-col h-screen sticky top-0 overflow-y-auto p-4 z-30 transition-colors duration-300">
+            <div class="flex items-center justify-between px-2 py-3 mb-4 border-b border-slate-500/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl active-tab flex items-center justify-center font-bold text-lg text-white">E</div>
+                    <div>
+                        <h1 class="font-bold text-sm">EduCore</h1>
+                        <p class="text-[11px] opacity-70">Kimyo va Biologiya kursi</p>
                     </div>
                 </div>
-                <button onclick="closeMobileSidebar()" class="lg:hidden w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white/10" aria-label="Menyuni yopish">✕</button>
             </div>
 
-            <nav onclick="if(window.innerWidth < 1024 && event.target.closest('button')) closeMobileSidebar()" class="space-y-2 flex-1 text-sm font-semibold">
-                <button onclick="switchTab('bosh-sahifa')" id="nav-bosh-sahifa" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition active-tab">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-blue-500/15 flex items-center justify-center border border-blue-500/25 text-blue-400 text-base">🏠</div>
-                    <span class="truncate">Bosh sahifa</span>
+            <nav class="space-y-2.5 flex-1 text-sm font-semibold">
+                <button onclick="switchTab('bosh-sahifa')" id="nav-bosh-sahifa" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition active-tab">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/15 flex items-center justify-center border border-blue-500/30 text-blue-400 text-base">🏠</div>
+                    <span>Bosh sahifa</span>
                 </button>
-                <button onclick="switchTab('oquvchilar')" id="nav-oquvchilar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/15 flex items-center justify-center border border-emerald-500/25 text-emerald-400 text-base">🎓</div>
-                    <span class="truncate">O'quvchilar</span>
+                <button onclick="switchTab('oquvchilar')" id="nav-oquvchilar" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-purple-500/15 flex items-center justify-center border border-purple-500/30 text-purple-400 text-base">🎓</div>
+                    <span>O'quvchilar</span>
                 </button>
-                <button onclick="switchTab('guruhlar')" id="nav-guruhlar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 flex items-center justify-center border border-amber-500/25 text-amber-400 text-base">👥</div>
-                    <span class="truncate">Guruhlar</span>
+                <button onclick="switchTab('guruhlar')" id="nav-guruhlar" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 flex items-center justify-center border border-amber-500/30 text-amber-400 text-base">👥</div>
+                    <span>Guruhlar</span>
                 </button>
-                <button onclick="switchTab('davomat')" id="nav-davomat" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/15 flex items-center justify-center border border-violet-500/25 text-violet-400 text-base">📅</div>
-                    <span class="truncate">Davomat</span>
+                <button onclick="switchTab('davomat')" id="nav-davomat" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-violet-500/15 flex items-center justify-center border border-violet-500/30 text-violet-400 text-base">📅</div>
+                    <span>Davomat</span>
                 </button>
-                <button onclick="switchTab('uy-vazifa')" id="nav-uy-vazifa" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/25 text-rose-400 text-base">📋</div>
-                    <span class="truncate">Uy vazifa</span>
+                <button onclick="switchTab('uy-vazifa')" id="nav-uy-vazifa" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/30 text-rose-400 text-base">📋</div>
+                    <span>Uy vazifa</span>
                 </button>
-                <button onclick="switchTab('dars-jadvali')" id="nav-dars-jadvali" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-cyan-500/15 flex items-center justify-center border border-cyan-500/25 text-cyan-400 text-base">🗓️</div>
-                    <span class="truncate">Dars jadvali</span>
+                <button onclick="switchTab('dars-jadvali')" id="nav-dars-jadvali" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 flex items-center justify-center border border-cyan-500/30 text-cyan-400 text-base">🗓️</div>
+                    <span>Dars jadvali</span>
                 </button>
-                <button onclick="switchTab('ish-reja')" id="nav-ish-reja" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-orange-500/15 flex items-center justify-center border border-orange-500/25 text-orange-400 text-base">📖</div>
-                    <span class="truncate">Ish reja</span>
+                <button onclick="switchTab('ish-reja')" id="nav-ish-reja" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-orange-500/15 flex items-center justify-center border border-orange-500/30 text-orange-400 text-base">📖</div>
+                    <span>Ish reja</span>
                 </button>
-                <button onclick="switchTab('tolovlar')" id="nav-tolovlar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-500/15 flex items-center justify-center border border-indigo-500/25 text-indigo-400 text-base">💳</div>
-                    <span class="truncate">To'lovlar</span>
+                <button onclick="switchTab('tolovlar')" id="nav-tolovlar" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 flex items-center justify-center border border-indigo-500/30 text-indigo-400 text-base">💳</div>
+                    <span>To'lovlar</span>
                 </button>
-                <button onclick="switchTab('imtihonlar')" id="nav-imtihonlar" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-indigo-500/10">
-                    <div class="w-9 h-9 shrink-0 rounded-xl bg-sky-500/15 flex items-center justify-center border border-sky-500/25 text-sky-400 text-base">📄</div>
-                    <span class="truncate">Imtihonlar</span>
+                <button onclick="switchTab('imtihonlar')" id="nav-imtihonlar" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-80 hover:opacity-100 hover:bg-indigo-500/10">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/15 flex items-center justify-center border border-sky-500/30 text-sky-400 text-base">📄</div>
+                    <span>Imtihonlar</span>
                 </button>
 
-                <div class="pt-3 mt-2 border-t border-slate-500/15 space-y-2">
-                    <button onclick="saveToCloudMenu()" id="sidebar-save-btn" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/25">
-                        <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-500/20 flex items-center justify-center text-base">💾</div>
-                        <span class="truncate">Saqlash</span>
+<div class="pt-3 mt-2 border-t border-slate-500/20 space-y-2">
+                    <button onclick="saveToCloudMenu()" id="sidebar-save-btn" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition active-tab text-white shadow-lg">
+                        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-base">💾</div>
+                        <span>Saqlash</span>
                     </button>
-                    <button onclick="handleLogout()" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-rose-500/15 text-rose-400">
-                        <div class="w-9 h-9 shrink-0 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/25 text-rose-400 text-base">🚪</div>
-                        <span class="truncate">Chiqish</span>
+                    <button onclick="handleLogout()" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition opacity-85 hover:opacity-100 hover:bg-rose-500/15 text-rose-400">
+                        <div class="w-9 h-9 rounded-xl bg-rose-500/15 flex items-center justify-center border border-rose-500/30 text-rose-400 text-base">🚪</div>
+                        <span>Chiqish</span>
                     </button>
                 </div>
+
             </nav>
 
-            <div class="pt-3 mt-3 border-t border-slate-500/15">
-                <div class="p-2.5 rounded-2xl bg-indigo-500/5 border border-slate-500/15 flex items-center gap-2.5">
-                    <div class="w-9 h-9 shrink-0 rounded-xl active-tab flex items-center justify-center font-bold text-white text-xs">H</div>
-                    <div class="min-w-0">
+            <div class="pt-3 mt-3 border-t border-slate-500/20">
+                <div class="p-2.5 rounded-xl bg-indigo-500/5 border border-slate-500/20 flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg active-tab flex items-center justify-center font-bold text-white text-xs">H</div>
+                    <div class="overflow-hidden">
                         <h4 class="text-xs font-bold truncate">Hamroqulov Hamid</h4>
-                        <p class="text-[10px] text-amber-400">👑 Admin</p>
+                        <p class="text-[10px] text-amber-500">👑 Admin</p>
                     </div>
                 </div>
             </div>
